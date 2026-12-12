@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATS Score - AI Resume Analyzer</title><link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body><div id="app"></div><script src="js/app.js"></script>
+<script>
+shell("ATS Score Analysis","ats","<div id='atsPage' class='empty'>Loading ATS analysis...</div>");
+(async()=>{const id=getAnalysisId();if(!id){document.getElementById("atsPage").innerHTML=`<div class="card empty"><h3>No resume selected</h3><a class="btn btn-primary" href="upload.html">Upload Resume</a></div>`;return;}try{const d=await api("/analyses/"+id);document.getElementById("atsPage").innerHTML=`<div class="grid grid-2"><div class="card"><h3>Overall ATS Compatibility</h3><div class="score-ring" style="--score:${d.ats.overall}%"><strong>${d.ats.overall}</strong></div></div><div class="card"><h3>Category Breakdown</h3><canvas id="atsPageChart"></canvas></div></div><div class="grid grid-2 section"><div class="card"><h3>Strengths</h3>${tags(d.ats.strengths,true)}</div><div class="card"><h3>Weaknesses</h3>${tags(d.ats.weaknesses,false)}</div></div><div class="card section"><h3>Improvement Suggestions</h3><div class="list">${d.ats.suggestions.map(s=>`<div class="list-item">${escapeHtml(s)}</div>`).join("")}</div></div>`;new Chart(document.getElementById("atsPageChart"),{type:"bar",data:{labels:Object.keys(d.ats.categories),datasets:[{data:Object.values(d.ats.categories),backgroundColor:"#8b5cf6",borderRadius:6}]},options:{indexAxis:"y",plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,max:100,ticks:{color:"#9da9c5"}},y:{ticks:{color:"#cbd5e1"}}}}});}catch(e){document.getElementById("atsPage").innerHTML=`<div class="card"><b>Unable to load ATS score</b><p class="muted">${escapeHtml(e.message)}</p></div>`;}})();
+</script></body></html>

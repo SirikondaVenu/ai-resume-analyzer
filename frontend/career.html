@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Career Recommendations - AI Resume Analyzer</title><link rel="stylesheet" href="css/style.css"></head>
+<body><div id="app"></div><script src="js/app.js"></script>
+<script>
+shell("Career Recommendations","career","<div id='careerContent' class='empty'>Loading career recommendations...</div>");
+async function loadCareers(){
+ const id=getAnalysisId();
+ if(!id){document.getElementById("careerContent").innerHTML=`<div class="card empty"><h3>No resume selected</h3><a class="btn btn-primary" href="upload.html">Upload Resume</a></div>`;return;}
+ try{
+  const careers=await api("/careers/"+id);
+  document.getElementById("careerContent").innerHTML=`<div class="grid grid-2">${careers.map(c=>`<div class="card"><div class="section-head"><h3>${escapeHtml(c.role)}</h3><span class="tag green">${c.score}% fit</span></div><p class="muted">${escapeHtml(c.reason)}</p><div class="progress"><div style="width:${c.score}%"></div></div><p><b>Matched</b></p>${tags(c.matched_skills,true)}<p><b>Skills to add</b></p>${tags(c.missing_skills,false)}</div>`).join("")}</div>`;
+ }catch(e){document.getElementById("careerContent").innerHTML=`<div class="card"><b>Unable to load careers</b><p class="muted">${escapeHtml(e.message)}</p></div>`;}
+}
+loadCareers();
+</script></body></html>

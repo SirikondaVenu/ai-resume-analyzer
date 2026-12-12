@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Stage GitHub Changes",
+      "type": "process",
+      "command": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": ["add", "-A"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Commit GitHub Changes",
+      "type": "process",
+      "command": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": ["commit", "-m", "Initial commit: AI Resume Analyzer", "-m", "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "dependsOrder": "sequence",
+      "dependsOn": "Stage GitHub Changes"
+    },
+    {
+      "label": "Publish to GitHub",
+      "type": "process",
+      "command": "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "args": ["repo", "create", "ai-resume-analyzer", "--private", "--source=.", "--remote=origin", "--push"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "dependsOrder": "sequence",
+      "dependsOn": "Commit GitHub Changes"
+    }
+  ]
+}

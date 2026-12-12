@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+resume_analyzer.db
+uploads/*
+!uploads/.gitkeep

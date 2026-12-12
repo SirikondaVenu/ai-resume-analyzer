@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Matching - AI Resume Analyzer</title><link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body><div id="app"></div><script src="js/app.js"></script>
+<script>
+shell("Job Description Matching","match",`
+<div class="grid grid-2">
+  <div class="card"><h3>Paste Job Description</h3><textarea id="jd" placeholder="Paste the full job description here..."></textarea><button class="btn btn-primary" id="matchBtn" style="margin-top:14px;width:100%">Analyze Match</button></div>
+  <div class="card" id="matchResult"><div class="empty">Enter a job description to calculate a match score.</div></div>
+</div>
+<div class="grid grid-2 section" id="skills"><div class="card"><h3>Available Skills</h3><div id="available">Select an analysis first.</div></div><div class="card"><h3>Missing Skills</h3><div id="missing">Run a job match to identify gaps.</div></div></div>`);
+const id=getAnalysisId();
+document.getElementById("matchBtn").addEventListener("click",async()=>{
+  if(!id){toast("Upload a resume before matching.",true);return;}
+  const jd=document.getElementById("jd").value;
+  if(jd.trim().length<20){toast("Paste a more detailed job description.",true);return;}
+  const btn=document.getElementById("matchBtn");btn.classList.add("loading");btn.textContent="Analyzing...";
+  try{
+    const result=await api("/job-match",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({analysis_id:Number(id),job_description:jd})});
+    document.getElementById("matchResult").innerHTML=`<h3>Match Percentage</h3><div class="score-ring" style="--score:${result.match_percentage}%"><strong>${result.match_percentage}%</strong></div><p class="muted" style="text-align:center">TF-IDF cosine similarity: ${result.cosine_similarity}</p><h3>Matched Keywords</h3>${tags(result.matched_keywords,true)}<h3 style="margin-top:16px">Missing Keywords</h3>${tags(result.missing_keywords,false)}`;
+    document.getElementById("available").innerHTML=tags(result.matched_keywords,true);
+    document.getElementById("missing").innerHTML=tags(result.missing_keywords,false);
+  }catch(e){toast(e.message,true);}
+  finally{btn.classList.remove("loading");btn.textContent="Analyze Match";}
+});
+</script></body></html>

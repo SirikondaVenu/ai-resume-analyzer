@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Gap - AI Resume Analyzer</title><link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body><div id="app"></div><script src="js/app.js"></script>
+<script>
+shell("Skill Gap Analysis","skills","<div class='grid grid-2'><div class='card'><h3>Job Requirements</h3><textarea id='skillJd' placeholder='Paste a job description to compare skills...'></textarea><button class='btn btn-primary' id='skillBtn' style='margin-top:12px;width:100%'>Analyze Skill Gap</button></div><div class='card' id='skillChartCard'><h3>Skill Coverage</h3><div class='empty'>Run an analysis to view the chart.</div></div></div><div class='grid grid-2 section'><div class='card'><h3>Available Skills</h3><div id='availableSkills'></div></div><div class='card'><h3>Missing Skills</h3><div id='missingSkills'></div></div></div>");
+async function runSkills(){const id=getAnalysisId();if(!id){toast("Upload a resume first.",true);return;}const jd=document.getElementById("skillJd").value;if(jd.trim().length<20){toast("Paste a detailed job description.",true);return;}try{const r=await api("/skill-gap",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({analysis_id:Number(id),job_description:jd})});document.getElementById("availableSkills").innerHTML=tags(r.available,true);document.getElementById("missingSkills").innerHTML=tags(r.missing,false);const matched=r.matched.length,total=Math.max(r.matched.length+r.missing.length,1);document.getElementById("skillChartCard").innerHTML=`<h3>Skill Coverage</h3><canvas id='gapChart'></canvas>`;new Chart(document.getElementById("gapChart"),{type:"doughnut",data:{labels:["Matched","Missing"],datasets:[{data:[matched,total-matched],backgroundColor:["#34d399","#fb7185"],borderWidth:0}]},options:{plugins:{legend:{labels:{color:"#cbd5e1"}}}}});}catch(e){toast(e.message,true);}}document.getElementById("skillBtn").addEventListener("click",runSkills);
+</script></body></html>

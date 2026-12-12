@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview Preparation - AI Resume Analyzer</title><link rel="stylesheet" href="css/style.css"></head>
+<body><div id="app"></div><script src="js/app.js"></script>
+<script>
+shell("Interview Preparation","interview","<div id='interviewContent' class='empty'>Loading interview questions...</div>");
+async function loadInterview(){
+ const id=getAnalysisId();
+ if(!id){document.getElementById("interviewContent").innerHTML=`<div class="card empty"><h3>No resume selected</h3><a class="btn btn-primary" href="upload.html">Upload Resume</a></div>`;return;}
+ try{
+  const qs=await api("/interview/questions/"+id);
+  document.getElementById("interviewContent").innerHTML=`<div class="grid grid-2">${qs.map((q,i)=>`<div class="card question"><div class="eyebrow">${escapeHtml(q.type)} · ${escapeHtml(q.skill)}</div><h3>${escapeHtml(q.question)}</h3><textarea class="answer-area" id="answer${i}" placeholder="Write your answer..."></textarea><button class="btn btn-primary" style="margin-top:10px" onclick="evaluate(${i},${JSON.stringify(q.question)},${JSON.stringify(q.skill)})">Evaluate Answer</button><div id="eval${i}" style="margin-top:12px"></div></div>`).join("")}</div>`;
+ }catch(e){document.getElementById("interviewContent").innerHTML=`<div class="card"><b>Unable to load questions</b><p class="muted">${escapeHtml(e.message)}</p></div>`;}
+}
+async function evaluate(i,question,skill){
+ const answer=document.getElementById("answer"+i).value;
+ try{
+  const r=await api("/interview/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,answer,skills:[skill]})});
+  document.getElementById("eval"+i).innerHTML=`<div class="list-item"><b>Score: ${r.overall}/100</b><p>Relevance ${r.relevance}% · Clarity ${r.clarity}% · Keyword coverage ${r.keyword_coverage}%</p>${r.suggestions.map(s=>`<div class="muted">• ${escapeHtml(s)}</div>`).join("")}</div>`;
+ }catch(e){toast(e.message,true);}
+}
+loadInterview();
+</script></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upload Resume - AI Resume Analyzer</title><link rel="stylesheet" href="css/style.css"></head>
+<body><div id="app"></div><script src="js/app.js"></script>
+<script>
+shell("Resume Upload","upload",`
+<div class="grid grid-2">
+  <div class="card">
+    <div class="section-head"><div><div class="eyebrow">Step 1</div><h2>Upload your resume</h2></div></div>
+    <label class="dropzone" id="dropzone">
+      <input id="fileInput" type="file" accept=".pdf,.docx" hidden>
+      <div><div class="dropzone-icon">↥</div><h3>Drag & drop or click to browse</h3><p class="muted">PDF or DOCX · Maximum 10 MB</p><span class="btn btn-primary" id="browseBtn">Choose File</span></div>
+    </label>
+  </div>
+  <div class="card">
+    <div class="section-head"><div><div class="eyebrow">How it works</div><h2>Your analysis pipeline</h2></div></div>
+    <div class="list">
+      <div class="list-item"><b>1. Document parsing</b><p class="muted">Extract readable text from PDF or DOCX files.</p></div>
+      <div class="list-item"><b>2. NLP skill extraction</b><p class="muted">Detect technical and soft skills using a local transparent dataset.</p></div>
+      <div class="list-item"><b>3. ATS & career analysis</b><p class="muted">Calculate scores and role fit without external APIs.</p></div>
+    </div>
+  </div>
+</div>`);
+const zone=document.getElementById("dropzone"),input=document.getElementById("fileInput");
+async function upload(file){
+  if(!file)return;
+  if(!/\.(pdf|docx)$/i.test(file.name)){toast("Please select a PDF or DOCX file.",true);return;}
+  if(file.size>10*1024*1024){toast("File exceeds the 10 MB limit.",true);return;}
+  zone.classList.add("loading");
+  const data=new FormData();data.append("file",file);
+  try{
+    const result=await api("/resumes/upload",{method:"POST",body:data});
+    setAnalysisId(result.analysis_id);
+    toast("Resume analyzed successfully.");
+    setTimeout(()=>location="analysis.html",500);
+  }catch(e){toast(e.message,true);zone.classList.remove("loading");}
+}
+zone.addEventListener("click",()=>input.click());
+input.addEventListener("change",()=>upload(input.files[0]));
+["dragenter","dragover"].forEach(n=>zone.addEventListener(n,e=>{e.preventDefault();zone.classList.add("drag");}));
+["dragleave","drop"].forEach(n=>zone.addEventListener(n,e=>{e.preventDefault();zone.classList.remove("drag");}));
+zone.addEventListener("drop",e=>upload(e.dataTransfer.files[0]));
+</script></body></html>

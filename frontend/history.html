@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analysis History - AI Resume Analyzer</title><link rel="stylesheet" href="css/style.css"></head>
+<body><div id="app"></div><script src="js/app.js"></script>
+<script>
+shell("Analysis History","history","<div id='historyPage' class='empty'>Loading history...</div>");
+(async()=>{try{const rows=await api("/analyses");document.getElementById("historyPage").innerHTML=rows.length?`<div class='card'><div class='table-wrap'><table><thead><tr><th>Resume</th><th>ATS</th><th>Job Match</th><th>Skills</th><th>Date</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${escapeHtml(r.file_name)}</td><td>${r.ats_score}%</td><td>${r.job_match||0}%</td><td>${r.skills.all.length}</td><td>${r.created_at?new Date(r.created_at).toLocaleString():'-'}</td><td><button class='btn btn-secondary' onclick='setAnalysisId(${r.id});location=\"analysis.html\"'>Open</button></td></tr>`).join("")}</tbody></table></div></div>`:`<div class='card empty'><h3>No analyses yet</h3><a class='btn btn-primary' href='upload.html'>Upload Resume</a></div>`;}catch(e){document.getElementById("historyPage").innerHTML=`<div class="card"><b>Unable to load history</b><p class="muted">${escapeHtml(e.message)}</p></div>`;}})();
+</script></body></html>

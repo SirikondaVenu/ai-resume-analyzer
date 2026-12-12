@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Resume Analyzer</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div id="app"></div>
+<script src="js/app.js"></script>
+<script>
+shell("Overview","dashboard",`
+  <section class="hero">
+    <div>
+      <div class="eyebrow">AI-powered career intelligence</div>
+      <h1>Turn your resume into a <span class="gradient-text">career advantage.</span></h1>
+      <p class="muted">Analyze ATS compatibility, match job descriptions, discover skill gaps and prepare for interviews with transparent local NLP analysis.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="upload.html">Analyze My Resume →</a>
+        <a class="btn btn-secondary" href="dashboard.html">Open Dashboard</a>
+      </div>
+    </div>
+  </section>
+  <section class="grid grid-3 section">
+    <div class="card"><h3>ATS Readiness</h3><p class="muted">Score structure, contact information, skills, experience and certifications.</p></div>
+    <div class="card"><h3>Job Matching</h3><p class="muted">Compare your resume against real job descriptions with TF-IDF and cosine similarity.</p></div>
+    <div class="card"><h3>Career Guidance</h3><p class="muted">Get explainable role recommendations and prioritized skill gaps.</p></div>
+  </section>
+`);
+</script>
+</body></html>
