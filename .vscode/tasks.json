@@ -1,33 +1,106 @@
 {
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "Stage GitHub Changes",
-      "type": "process",
-      "command": "C:\\Program Files\\Git\\cmd\\git.exe",
-      "args": ["add", "-A"],
-      "options": {"cwd": "${workspaceFolder}"},
-      "problemMatcher": []
-    },
-    {
-      "label": "Commit GitHub Changes",
-      "type": "process",
-      "command": "C:\\Program Files\\Git\\cmd\\git.exe",
-      "args": ["commit", "-m", "Initial commit: AI Resume Analyzer", "-m", "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"],
-      "options": {"cwd": "${workspaceFolder}"},
-      "problemMatcher": [],
-      "dependsOrder": "sequence",
-      "dependsOn": "Stage GitHub Changes"
-    },
-    {
-      "label": "Publish to GitHub",
-      "type": "process",
-      "command": "C:\\Program Files\\GitHub CLI\\gh.exe",
-      "args": ["repo", "create", "ai-resume-analyzer", "--private", "--source=.", "--remote=origin", "--push"],
-      "options": {"cwd": "${workspaceFolder}"},
-      "problemMatcher": [],
-      "dependsOrder": "sequence",
-      "dependsOn": "Commit GitHub Changes"
-    }
-  ]
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Stage GitHub Changes",
+			"type": "process",
+			"command": "C:\\Program Files\\Git\\cmd\\git.exe",
+			"args": [
+				"add",
+				"-A"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Commit GitHub Changes",
+			"type": "process",
+			"command": "C:\\Program Files\\Git\\cmd\\git.exe",
+			"args": [
+				"commit",
+				"-m",
+				"Initial commit: AI Resume Analyzer",
+				"-m",
+				"Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": [],
+			"dependsOrder": "sequence",
+			"dependsOn": "Stage GitHub Changes"
+		},
+		{
+			"label": "Publish to GitHub",
+			"type": "process",
+			"command": "C:\\Program Files\\GitHub CLI\\gh.exe",
+			"args": [
+				"repo",
+				"create",
+				"ai-resume-analyzer",
+				"--private",
+				"--source=.",
+				"--remote=origin",
+				"--push"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": [],
+			"dependsOrder": "sequence",
+			"dependsOn": "Commit GitHub Changes"
+		},
+		{
+			"label": "Commit and Publish",
+			"type": "process",
+			"command": "C:\\Program Files\\Git\\cmd\\git.exe",
+			"args": [
+				"commit",
+				"-m",
+				"Initial commit: AI Resume Analyzer",
+				"-m",
+				"Co-authored-by: Copilot <223556219+Copilot@users.noreply.gmail.com>"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check GitHub Status",
+			"type": "process",
+			"command": "C:\\Program Files\\GitHub CLI\\gh.exe",
+			"args": [
+				"repo",
+				"view",
+				"--json",
+				"name,url,visibility"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect Git Status",
+			"type": "process",
+			"command": "C:\\Program Files\\Git\\cmd\\git.exe",
+			"args": [
+				"status",
+				"--short",
+				"--branch"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stage Final GitHub Update",
+			"type": "process",
+			"command": "C:\\Program Files\\Git\\cmd\\git.exe",
+			"args": [
+				"add",
+				".vscode/tasks.json"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
 }
