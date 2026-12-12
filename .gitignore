@@ -5,3 +5,4 @@ venv/
 resume_analyzer.db
 uploads/*
 !uploads/.gitkeep
+.vercel/
